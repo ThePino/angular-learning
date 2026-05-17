@@ -1,0 +1,13 @@
+<h1>Il mio Mini-Blog</h1>
+
+<!-- MENU DI NAVIGAZIONE -->
+<!-- In Angular NON si usa l'attributo href="", ma si usa routerLink per non ricaricare la pagina! -->
+<nav style="background: #eee; padding: 10px; margin-bottom: 20px;">
+  <a routerLink="/" style="margin-right: 15px;">🏠 Home (Login)</a>
+  <a routerLink="/bacheca" style="margin-right: 15px;">📝 Bacheca</a>
+  <a routerLink="/orario" style="margin-right: 15px;">🕒 Orario</a>
+</nav>
+
+<!-- IL PALCOSCENICO: RouterOutlet -->
+<!-- Angular prenderà il componente giusto in base all'URL e lo inietterà qui dentro al volo! -->
+<router-outlet></router-outlet>

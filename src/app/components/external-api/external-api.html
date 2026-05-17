@@ -1,0 +1,11 @@
+<h2>🕒 Orario dal Server</h2>
+    
+    <button (click)="ottieniOrario()">Richiedi Orario</button>
+
+    <!-- Mostriamo il risultato solo se il Signal è stato popolato -->
+    @if (orarioAttuale()) {
+      <div style="margin-top: 15px; padding: 10px; background: #e3f2fd;">
+        L'orario attuale è: <strong>{{ orarioAttuale() }}</strong>
+      </div>
+    }
+    

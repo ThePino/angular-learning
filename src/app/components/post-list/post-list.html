@@ -1,0 +1,40 @@
+<app-post-create></app-post-create>
+
+<h2>Bacheca</h2>
+
+<!-- Iteriamo direttamente sul signal chiamandolo con le tonde: postService.posts() -->
+<!-- track post.id è obbligatorio: aiuta Angular a ottimizzare il rendering -->
+@for (post of postService.posts(); track post.id) {
+  
+  <div class="post-card" style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+    
+    <!-- Dati del post -->
+    <h3 style="margin: 0;">{{ post.title }}</h3>
+    <p>{{ post.content }}</p>
+    
+    <!-- Azioni del post -->
+    <div style="margin-top: 10px;">
+      
+      <!-- Il tasto Like lo vedono e lo usano tutti -->
+      <button (click)="postService.likePost(post.id, authService.currentUser()?.id || '')">
+        ❤️ Mi piace ({{ post.likes.length }})
+      </button>
+
+      <!-- MAGIA: Il tasto elimina appare SOLO se... -->
+      <!-- 1. Esiste un utente loggato (currentUser()) -->
+      <!-- 2. L'id dell'utente loggato è UGUALE all'id dell'autore del post -->
+      @if (authService.currentUser()?.id === post.authorId) {
+        <button 
+          (click)="postService.deletePost(post.id)" 
+          style="margin-left: 10px; color: red;">
+          🗑️ Elimina
+        </button>
+      }
+      
+    </div>
+  </div>
+
+} @empty {
+  <!-- Questo appare se l'array è vuoto -->
+  <p>Non ci sono ancora post. Scrivi il primo!</p>
+}

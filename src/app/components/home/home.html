@@ -1,0 +1,34 @@
+<div class="home-container">
+
+  <!-- CONTROLLO DI FLUSSO: Controlliamo il Signal currentUser() -->
+  <!-- Se non c'è nessun utente, mostriamo il form -->
+  @if (!authService.currentUser()) {
+    
+    <h2>Benvenuto! Registrati per iniziare</h2>
+    
+    <div>
+      <!-- TWO-WAY DATA BINDING ([(ngModel)]): "Scatola di banane" -->
+      <!-- Qualsiasi cosa scrivi qui finisce nella variabile 'usernameInput' del .ts in tempo reale! -->
+      <input 
+        type="text" 
+        placeholder="Scegli un nome utente" 
+        [(ngModel)]="usernameInput" 
+      />
+
+      <!-- EVENT BINDING ((click)): Mettiamo tra parentesi tonde l'evento da ascoltare -->
+      <!-- Al click esegue la funzione onRegister() -->
+      <button (click)="onRegister()">Registrati</button>
+    </div>
+
+  } @else {
+    
+    <!-- Se l'utente esiste (è loggato), mostriamo un saluto -->
+    <!-- INTERPOLAZIONE ({{ }}): Stampa a video il valore di una variabile -->
+    <h2>Ciao, {{ authService.currentUser()?.username }}!</h2>
+    <p>Sei pronto per leggere e creare post.</p>
+    
+    <button (click)="onLogout()">Esci (Logout)</button>
+    
+  }
+
+</div>

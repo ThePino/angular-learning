@@ -1,0 +1,30 @@
+<!-- Il blocco viene mostrato SOLO se c'è un utente nel signal -->
+@if (authService.currentUser()) {
+  <div class="create-post-card">
+    <h3>✍️ Scrivi un nuovo post</h3>
+    
+    <div>
+      <input 
+        type="text" 
+        placeholder="Titolo del post" 
+        [(ngModel)]="title" 
+      />
+    </div>
+    
+    <br>
+
+    <div>
+      <textarea 
+        placeholder="A cosa stai pensando?" 
+        [(ngModel)]="content" 
+        rows="4"
+      ></textarea>
+    </div>
+    
+    <br>
+
+    <button (click)="createPost()">Pubblica</button>
+  </div>
+} @else {
+  <p>Devi effettuare l'accesso per poter scrivere un post.</p>
+}
